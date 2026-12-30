@@ -375,6 +375,20 @@ end
 
 @testset "Basis recombination" begin
     test_basis_recombination()
+    @testset "Small bases" begin
+        B = BSplineBasis(4, [0.0, 0.5, 1.0])
+        @test_throws ArgumentError RecombinedBSplineBasis(B, Derivative(2))
+        @test_throws ArgumentError RecombinedBSplineBasis(B, Natural())
+
+        # Adjacent (but not overlapping) boundary blocks still work.
+        B = BSplineBasis(4, [0.0, 0.25, 0.5, 1.0])
+        R = RecombinedBSplineBasis(B, Derivative(2))
+        C = collocation_matrix(R, [0, 1], Derivative(2), Matrix{Float64})
+        @test C ≈ zeros(size(C)) atol=1e-12
+        A = recombination_matrix(R)
+        u = collect(1.0:length(R))
+        @test A * u ≈ Matrix(A) * u
+    end
     @testset "Natural BCs" begin
         test_natural_recombination()
         test_natural_recombination_conditioning()
