@@ -89,6 +89,8 @@ struct RecombineMatrix{
 
         _check_BC_submatrix(left)
         _check_BC_submatrix(right)
+        size(ul, 1) + size(lr, 1) ≤ N || throw(ArgumentError(
+            "basis is too small for independent recombination at both boundaries"))
 
         nc_l = length(ops_l)  # number of constraints on the left
         nc_r = length(ops_r)

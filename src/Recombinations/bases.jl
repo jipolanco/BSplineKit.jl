@@ -83,6 +83,8 @@ This generalises to higher order BCs.
 Note that, since each boundary function ``ϕ_i`` is defined from only two
 neighbouring B-splines, its local support stays minimal, hence preserving the
 small bandwidth of the resulting matrices.
+The current implementation recombines the two boundaries independently and
+requires enough B-splines for the two recombined blocks not to overlap.
 
 Finally, note that in the current implementation, it is not possible to impose
 different boundary conditions on both boundaries.
